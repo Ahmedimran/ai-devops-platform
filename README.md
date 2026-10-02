@@ -1,4 +1,6 @@
-# AI DevOps / MLOps Local Lab
+# AI DevOps / MLOps Local Lab and Qwen3:8b Command Executor
+The Qwen3:8b model is locally running, and its executing the Shell commands, need to implement Safer command execution mechanism.
+
 Complete Local CI/CD + Kubernetes + Monitoring Platform
 
 This project is a fully local DevOps/MLOps lab running on:
