@@ -1,0 +1,6 @@
+
+command = generate_command(
+    "show all Docker containers"
+)
+
+print(command)
