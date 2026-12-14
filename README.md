@@ -21,37 +21,66 @@ orchestration, monitoring, and future ML model deployment.
 
 ```text
 devops-lab/
-├── app/
-│   ├── __init__.py
-│   └── main.py
-│
-├── tests/
-│   └── test_api.py
-│
-├── k8s/
-│   ├── config/
-│   │   ├── configmap.yaml
-│   │   └── secret.yaml
-│   │
-│   ├── postgres/
-│   │   ├── secret.yaml
-│   │   ├── pvc.yaml
-│   │   ├── deployment.yaml
-│   │   └── service.yaml
-│   │
-│   ├── deployment.yaml
-│   ├── service.yaml
-│   └── ingress.yaml
-│
 ├── Dockerfile
-├── requirements.txt
+├── QwenFineTunning.ipynb
+├── README.md
+├── app
+│   ├── __init__.py
+│   ├── __pycache__
+│   │   ├── __init__.cpython-38.pyc
+│   │   └── main.cpython-38.pyc
+│   ├── ai
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-38.pyc
+│   │   │   └── ollama.cpython-38.pyc
+│   │   ├── ollama.py
+│   │   ├── otest.py
+│   │   └── otest.py.save
+│   ├── executer
+│   │   ├── __init__.py
+│   │   └── validator.py
+│   └── main.py
+├── k8s
+│   ├── config
+│   │   ├── configmap.yaml
+│   │   └── secret.yaml
+│   ├── deployment.yaml
+│   ├── ingress.yaml
+│   ├── postgres
+│   │   ├── deployment.yaml
+│   │   ├── pvc.yaml
+│   │   ├── secret.yaml
+│   │   └── service.yaml
+│   └── service.yaml
+├── ml
+│   ├── datasets
+│   │   ├── combined
+│   │   ├── processed
+│   │   └── raw
+│   ├── evaluation
+│   │   └── evaluation.py
+│   ├── inference
+│   │   └── predict.py
+│   ├── models
+│   ├── preprocessing
+│   │   ├── combine_dataset.py
+│   │   └── convert_to_chatml.py
+│   └── training
+│       ├── config.py
+│       ├── lora_config.py
+│       ├── requirements.txt
+│       └── train.py
+├── monitoring
 ├── pytest.ini
-│
-└── .github/
-    └── workflows/
-        └── ci.yml
-`````
----
+├── requirements.txt
+├── terraform
+├── test_command.py
+└── tests
+    ├── __pycache__
+    │   └── test_api.cpython-38-pytest-8.3.5.pyc
+    └── test_api.py
+    ---
 
 ## 🚀 FastAPI Application
 

@@ -1,40 +1,38 @@
+from trl import SFTConfig
 
-from pathlib import Path
-import torch
+training_args = SFTConfig(
+    output_dir="./devops_qwen",
 
-# Project paths
-ML_DIR = Path(__file__).resolve().parents[1]
+    # Dataset
+    dataset_text_field="text",
+    max_length=512,
 
-DATASET_DIR = ML_DIR / "datasets"
-RAW_DATA_DIR = DATASET_DIR / "raw"
-PROCESSED_DATA_DIR = DATASET_DIR / "processed"
-COMBINED_DATA_DIR = DATASET_DIR / "combined"
+    # Training
+    learning_rate=2e-4,
+    per_device_train_batch_size=1,
+    gradient_accumulation_steps=8,
+    num_train_epochs=1,
 
-MODEL_DIR = ML_DIR / "models"
-ADAPTER_DIR = MODEL_DIR / "adapters"
-MERGED_DIR = MODEL_DIR / "merged"
+    # Optimization
+    warmup_ratio=0.03,
+    weight_decay=0.01,
+    lr_scheduler_type="cosine",
 
-# Base model
-MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
+    # Precision
+    fp16=True,
+    bf16=False,
 
-# Training dataset
-TRAIN_FILE = COMBINED_DATA_DIR / "train.jsonl"
+    # Memory optimization
+    gradient_checkpointing=True,
 
-# LoRA settings
-LORA_R = 16
-LORA_ALPHA = 32
-LORA_DROPOUT = 0.05
+    # Logging and checkpoints
+    logging_steps=5,
+    save_strategy="epoch",
+    save_total_limit=2,
 
-# Training parameters
-NUM_EPOCHS = 3
-BATCH_SIZE = 2
-GRADIENT_ACCUMULATION_STEPS = 4
-LEARNING_RATE = 2e-4
-MAX_SEQ_LENGTH = 1024
+    # Reporting
+    report_to="none",
 
-# GPU configuration
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-GPU_COUNT = torch.cuda.device_count()
-
-print(f"Training device: {DEVICE}")
-print(f"Available GPUs: {GPU_COUNT}")
+    # Reproducibility
+    seed=42,
+)

@@ -1,15 +1,13 @@
 
-from peft import LoraConfig, TaskType
+try:
+    from .config import LORA_R, LORA_ALPHA, LORA_DROPOUT
+except ImportError:
+    from config import LORA_R, LORA_ALPHA, LORA_DROPOUT
 
-from config import (
-    LORA_R,
-    LORA_ALPHA,
-    LORA_DROPOUT
-)
+from peft import LoraConfig, TaskType
 
 
 def get_lora_config():
-
     return LoraConfig(
         r=LORA_R,
         lora_alpha=LORA_ALPHA,
@@ -23,6 +21,6 @@ def get_lora_config():
             "o_proj",
             "gate_proj",
             "up_proj",
-            "down_proj"
-        ]
+            "down_proj",
+        ],
     )
