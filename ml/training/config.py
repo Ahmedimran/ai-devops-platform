@@ -1,4 +1,11 @@
 from trl import SFTConfig
+import torch
+
+use_bf16 = (
+    torch.cuda.is_available()
+    and torch.cuda.is_bf16_supported()
+)
+
 
 training_args = SFTConfig(
     output_dir="./devops_qwen",
@@ -11,7 +18,7 @@ training_args = SFTConfig(
     learning_rate=2e-4,
     per_device_train_batch_size=1,
     gradient_accumulation_steps=8,
-    num_train_epochs=1,
+    num_train_epochs=2,
 
     # Optimization
     warmup_ratio=0.03,
@@ -19,11 +26,12 @@ training_args = SFTConfig(
     lr_scheduler_type="cosine",
 
     # Precision
-    fp16=True,
-    bf16=False,
+    bf16=use_bf16,
+    fp16=torch.cuda.is_available() and not use_bf16,
+
 
     # Memory optimization
-    gradient_checkpointing=True,
+    gradient_checkpointing=False,
 
     # Logging and checkpoints
     logging_steps=5,
